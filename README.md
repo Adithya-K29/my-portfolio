@@ -1,100 +1,150 @@
-﻿# Adithya K - Portfolio V1.1 ("People systems with a pulse")
+# Adithya K — People Systems Portfolio
 
-**Live:** [adithya-k29.github.io/my-portfolio](https://adithya-k29.github.io/my-portfolio/)
-============================================================
+**Live →** [adithya-k29.github.io/my-portfolio](https://adithya-k29.github.io/my-portfolio)
 
-What this is
-------------
-A from-scratch rebuild of the root homepage: bright, warm and conversation-first,
-written for C-suite and leadership readers rather than recruiters. It replaces the
-earlier dark homepage (kept untouched as index-v1.html) and the dark bento draft.
-No frameworks, no build step, no external runtime dependencies.
+---
 
-Preview
--------
-Open index.html in a browser. Styles, scripts, fonts, portrait and share image all
-work straight from this folder, whether opened from disk (file://) or served by any
-static host.
+A single-page portfolio built around one idea: people decisions in organizations are systems problems. Every section reflects that — not just in content, but in structure and intent.
 
-Files
------
-index.html                    The whole page: header + mobile menu, seven sections, footer,
-                              inline SVG icon sprite, meta / Open Graph / Twitter tags.
-assets/styles.css             Design system, layout, motion, responsive + reduced-motion rules.
-                              Both fonts are embedded as data URIs so type survives file://.
-assets/app.js                 All behaviour (see below). Vanilla JS in one IIFE.
-assets/portrait-cutout.webp   Hero portrait cutout (31 KB) — the only portrait the page loads.
-assets/og.jpg                 Social share card, 1200x630 JPEG.
-assets/portrait-cutout.png    Lossless cutout (source / fallback, not loaded by the page).
-assets/portrait-original.png  Original supplied portrait (source, not loaded by the page).
-assets/fonts/bricolage.woff2  Bricolage Grotesque variable (display). Embedded in styles.css.
-assets/fonts/manrope.woff2    Manrope variable (body). Embedded in styles.css.
-index-v1.html, work.html, systems.html, talent-acquisition.html, writing.html, archive.html
-                              Earlier pages, left untouched for reference.
-README.txt                    This file.
+Built as a single self-contained HTML file. No framework, no bundler, no dependencies beyond two CDN scripts. 3,024 lines. 464 KB.
 
-Design system
--------------
-Tokens live in :root at the top of assets/styles.css.
-  Canvas cream #F7F0E5 · ink #13251F · coral #FF6A45 / coral-ink #B93A16
-  Butter #F7C95C · mint #BDE6D1 · deep teal #0D3B36
-  Display: Bricolage Grotesque · Body: Manrope
-  Rounded tactile cards and pills, subtle grain, cutout portrait with stickers.
-Signature devices:
-  - The People Loop (#loop): six interactive stages — Find, Hire, Onboard, Grow, Stay,
-    Exit & Learn — set on a rounded track. A coral dot and trail auto-tour the loop and
-    then dwell on each stage. The tour pauses while the loop is hovered, keyboard focus
-    is inside it, it is off-screen or the tab is hidden; a Pause / Play button controls it.
-    Under 700px the ring is replaced by six stage pills while the tour keeps running.
-  - Kural (#kural): a small, honest, rule-based guide to the work. About twenty intents
-    matched by weighted regular expressions in the browser. No API, no model, no network
-    call, no cookie, no storage. Answers and links are rendered with textContent only.
-  - Smaller touches: scroll-progress bar, active nav link, native exclusive accordion
-    (<details name="cases">), copy-email button with a legacy fallback, live Chennai clock,
-    back-to-top, skip link, and a mobile menu that keeps the Close button above the panel.
+---
 
-Behaviour (assets/app.js)
--------------------------
-Header scroll state + progress bar · active section nav via IntersectionObserver · mobile
-menu (focus trap, Escape, resize close, scroll lock) · scroll reveals · hero pointer tilt ·
-case accordion fallback for browsers without <details name> · copy email · Chennai clock and
-footer year · Kural · People Loop engine.
+## Sections
 
-Accessibility / progressive enhancement
-----------------------------------------
-- Without JavaScript every section stays visible and readable, the nav wraps in the header,
-  controls that need JS are hidden, Kural shows a note plus an email link, the first Loop
-  stage is pre-rendered in index.html, and the <details> accordion still works natively.
-- prefers-reduced-motion: reveal, tilt, marquee, rotor, hero entrance, smooth scrolling,
-  Loop travel and the auto-tour are disabled (the Loop becomes instant manual stage picks).
-- No cookies, no analytics, no trackers, no third-party requests at runtime. Outbound links
-  (LinkedIn, GitHub, Procedure blog) only load when clicked.
+| Section | Nav Label | Purpose |
+|---|---|---|
+| Pre-hero (Morse stage) | — | Full-screen Morse animation intro. The word decoded: STAY. |
+| `hero` | Hero | Two lines. Entry point. |
+| `signal` | Origin | Why this work. How the thinking formed. |
+| `missions` | Experience | Five roles as system phases. Each clickable with outcomes. |
+| `telemetry` | Impact | Three verified metrics. Click each for methodology. |
+| `now` | Active | What is being built right now, across two tracks. |
+| `mann` | Builds | Six systems designed from zero. Click each for problem → solution → outcome. |
+| `docking` | Credentials | Five certifications, three recognitions. Orbital ring layout. |
+| `tesseract` | Validation | Six testimonials across depth and recency. Tesseract wireframe background. |
+| `transmit` | Signals | LinkedIn posts as signal. Two-column layout with embedded video. |
+| `gargantua` | Open Channel | Contact. TARS animation. Not for roles. |
+| Cooper Station | Hidden | Easter egg. Requires two correct answers to reach. |
 
-Editing notes
--------------
-- Canonical / Open Graph URLs in <head> point at https://adithya-k29.github.io/my-portfolio/.
-  If the site moves to another domain, update canonical, og:url, og:image and twitter:image
-  (share image lives at assets/og.jpg). "og:image" must be an absolute URL for most crawlers.
-- People Loop copy lives in two places and must match: the pre-rendered stage 01 panel in
-  index.html (#loopPanel) and the STAGES array in assets/app.js. Each item: num, name, word,
-  pill, title, body, build (two lines), stat, statText, tags (three), tone, optional long.
-- Kural answers are the KB array near the top of the Kural module in assets/app.js. Each
-  intent: { id, patterns: [[regex, weight], ...], answer: { text, links: [{ label, href,
-  external? }] } }. Highest total score wins; below 1.5 the FALLBACK answer is used.
-- Breakpoints: 1040px (Loop stacks ring above panel) · 1000px (section heads + story stack)
-  · 920px (mobile menu pattern) · 820px · 700px (Loop switches to stage pills) · 420px.
-- Fonts: @font-face lines at the top of styles.css hold base64 data URIs. The original woff2
-  files remain in assets/fonts/ if you prefer to switch back to
-  url("fonts/bricolage.woff2") / url("fonts/manrope.woff2").
+---
 
-QA (headless Chrome, via Playwright)
-------------------------------------
-Checked at 320-1920px with no console errors, no failed requests and zero horizontal overflow:
-  - all six Loop stages, dot anchors + trail, auto-advance, hover / focus / pause / resume,
-    wraparound, mobile pills, keyboard operation, reduced-motion start state
-  - Kural chips, free-text intents, fallback, busy guard, link markup, and HTML-as-text
-  - accordion exclusivity, mobile menu open / Close button hit-test / focus trap / Escape /
-    link tap, copy email (Clipboard API + fallback), live clock, reveal-on-scroll,
-    hash-jump offset, skip link, active nav, scroll progress, back-to-top
-  - served over HTTP: only 4 requests (HTML, CSS, JS, portrait); fonts come from the CSS
-  - no-JS and prefers-reduced-motion passes; single h1, unique ids, labelled controls
+## Tech Stack
+
+### Core
+- **HTML5 / CSS3 / Vanilla JavaScript** — no framework, no build step
+- **Single-file architecture** — everything in `index.html`, deployed directly via GitHub Pages
+
+### Animation Layers
+
+| Layer | Used for |
+|---|---|
+| **Three.js r128** (CDN) | Hero overlay — WebGL `ShaderMaterial` with custom GLSL fragment shader |
+| **Canvas 2D** | Hero blob animation, mission path draw, Tesseract wireframe, Gargantua orbital particles, Cooper Station grid + particle drift |
+| **CSS `@keyframes`** | 27 named animations — section reveals, status pulses, TARS drop, Morse blink, care→see morph, wave drift, card entry, modal open |
+| **SVG `stroke-dashoffset`** | Mission log connecting path, animated on scroll entry |
+| **`IntersectionObserver`** | All scroll-triggered reveals and one-time animations |
+
+### GLSL (fragment shader on `hcv2`)
+
+Fractal Brownian motion noise (`fbm`, 4 octaves) layered over a ray-marched comet tail with skew matrix deformation. `tanh` tone mapping. Runs as a WebGL overlay (`THREE.ShaderMaterial`) on top of the hero canvas at `z-index: 1`.
+
+### Typography
+
+| Font | Weight | Source | Used for |
+|---|---|---|---|
+| **Technor** | Semibold (600) | [Fontshare](https://www.fontshare.com/fonts/technor) | All headings |
+| **Supreme** | Regular / Medium (400, 500) | [Fontshare](https://www.fontshare.com/fonts/supreme) | Body text |
+| **IBM Plex Mono** | 300–500 | Google Fonts | Labels, codes, metadata |
+| Bodoni Moda | Variable | Google Fonts | Pre-hero accent |
+| Cormorant Garamond | 300–400 | Google Fonts | Pre-hero serif |
+
+### Color System
+
+```css
+--void:   #020408   /* primary background     */
+--copper: #C4813A   /* primary accent          */
+--chi:    #E09B4A   /* warm highlight          */
+--star:   #F0EDE8   /* primary text            */
+--mid:    #8C8882   /* secondary text          */
+--ice:    #88B4E7   /* cool accent             */
+```
+
+### Embedded Assets
+
+| Asset | Format | Size | Used in |
+|---|---|---|---|
+| Hero background | JPEG | 49 KB | `#hero` |
+| Mann / Builds background | JPEG | 28 KB | `#mann` |
+| Signal section backgrounds (×2) | WebP | 26 KB each | `#signal` |
+| Gargantua background | JPEG | 85 KB | `#gargantua` |
+| Navbar logo | PNG | 16 KB | Sidebar |
+| Signals section video | MP4 (no audio, CRF 28) | 38 KB | `#transmit` |
+
+Total embedded asset weight: ~268 KB. Total file size: 464 KB.
+
+---
+
+## Interactive Features
+
+- **Mission modals** — Problem / System Built / What Changed for all five roles
+- **Telemetry modals** — What Changed / How / System Insight for each of three metrics
+- **System Build modals** — Problem / System Designed / What Changed for all six builds
+- **Tab switching** — People Systems ↔ Decision Systems with staggered card entry animation
+- **Docking orbital ring** — 8 rotating nodes (5 certs + 3 awards), click to focus and expand
+- **Easter egg** — Two-stage quiz with 380ms processing delay, shake + color glitch on wrong input, 3 failures routes to hero
+- **TARS animation** — CSS-only linear drop from top, bump landing, words fade in sequentially; clicking routes to easter egg
+- **Cooper Station** — Canvas background with green grid, particle drift, camera drift, warm gold vignette, fade-in text layer
+
+---
+
+## File Structure (single file breakdown)
+
+```
+index.html  (3,024 lines / 464 KB)
+├── <head>              Fonts, meta, viewport, CDN links
+├── <style>             ~140 KB — all layout, animation, component styles
+├── <main>
+│   ├── <aside>         Sidebar nav (10 items, scroll-tracked)
+│   ├── #morse-stage    Pre-hero Morse intro (fixed overlay, scroll to dismiss)
+│   ├── #hero           Canvas blob + Three.js WebGL overlay
+│   ├── #signal         Origin section + drone SVG animation
+│   ├── #missions       Experience cards + SVG path + click modals
+│   ├── #telemetry      Metric cards + pillar section + click modals
+│   ├── #now            Active Build — two-tab card system
+│   ├── #mann           System Builds 2×3 grid + click modals
+│   ├── #docking        Credentials orbital ring (Canvas 2D)
+│   ├── #tesseract      Testimonials + Tesseract wireframe (Canvas 2D)
+│   ├── #transmit       LinkedIn posts + embedded video
+│   └── #gargantua      Contact + TARS + orbital particles (Canvas 2D)
+├── #cap                Capsule click trigger (easter egg entry point)
+├── #egg                Easter egg overlay (two-stage quiz)
+├── #cs                 Cooper Station (hidden, Canvas 2D)
+└── <script>            ~42 KB — all animation logic and interaction
+```
+
+---
+
+## Running Locally
+
+No build step required.
+
+```bash
+git clone https://github.com/Adithya-K29/my-portfolio.git
+cd my-portfolio
+open index.html
+```
+
+Fonts (Fontshare, Google Fonts) and Three.js load from CDN. An internet connection is required for both.
+
+---
+
+## Thematic reference
+
+Section IDs (`gargantua`, `tesseract`, `mann`), the Morse decode (`STAY`), and the Cooper Station easter egg are all references to *Interstellar* (2014). The theme is intentional: signal and noise, time under pressure, and the idea that the most important things are communicated outside of conventional channels.
+
+Cooper Station is the last section. You have to earn it.
+
+---
+
+[LinkedIn](https://www.linkedin.com/in/adithya-k-talent-acquisition/) · [Peerlist](https://peerlist.io/adi_procedure)
